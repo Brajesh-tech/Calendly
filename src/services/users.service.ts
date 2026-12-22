@@ -1,6 +1,12 @@
-import {getAll} from "../repositories/users.repository.js";
+import {
+  findAllUsers as findAllUsersRepo,
+  findById as findByIdRepo,
+} from '../repositories/users.repository.js';
 
 export async function findAllUsers() {
-	const users = await getAll();
-	return users;
+  return findAllUsersRepo();
+}
+
+export async function findById(id: number) {
+  return findByIdRepo(id);
 }

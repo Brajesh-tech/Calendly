@@ -1,12 +1,16 @@
 import type { Request, Response } from 'express';
-import { findAllUsers as findAllUsersService } from '../services/users.service.js';
+import {
+  findAllUsers as findAllUsersService,
+  findById as findByIdService,
+} from '../services/users.service.js';
 
-export async function findAllUsers(req: Request, res: Response) {
-  try {
-    const users = await findAllUsersService();
-    res.status(200).json(users);
-  } catch (error) {
-    console.error('Failed to fetch users:', error);
-    res.status(500).json({ message: 'Failed to fetch users' });
-  }
+export async function findAllUsers(_req: Request, res: Response) {
+  const response = await findAllUsersService();
+  res.json(response);
+}
+
+export async function findById(req: Request, res: Response) {
+  const { id } = req.params;
+  const response = await findByIdService(Number(id));
+  res.json(response);
 }

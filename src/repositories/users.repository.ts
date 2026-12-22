@@ -1,6 +1,9 @@
-import {prisma} from '../config/database.js' ;
+import { prisma } from '../config/database.js';
 
-export async function getAll() {
-	const users = await prisma.users.findMany();
-	return users ;
+export async function findAllUsers() {
+  return prisma.users.findMany();
+}
+
+export async function findById(id: number) {
+  return prisma.users.findUnique({ where: { id } });
 }

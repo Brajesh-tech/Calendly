@@ -1,7 +1,9 @@
-import { Router} from "express";
-import { findAllUsers} from "../controllers/users.controllers.js";
+import { Router } from 'express';
+import { findAllUsers, findById } from '../controllers/users.controllers.js';
 
-export const usersRouter = Router();
-usersRouter.get('/', findAllUsers);
+const userRouter = Router();
 
-export default usersRouter;
+userRouter.get('/', findAllUsers);
+userRouter.get('/:id', findById);
+
+export default userRouter;
